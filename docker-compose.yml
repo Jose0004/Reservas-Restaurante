@@ -1,0 +1,14 @@
+services:
+  api:
+    build: ./backend
+    container_name: reservas-api
+    ports:
+      - "4000:4000"
+
+  frontend:
+    build: ./frontend
+    container_name: reservas-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
